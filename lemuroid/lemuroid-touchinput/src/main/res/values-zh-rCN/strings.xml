@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="touch_customize_button_done">完成</string>
+    <string name="touch_customize_button_reset">复位</string>
+    <string name="touch_customize_info">拖动和缩放来改变按键位置和大小</string>
+    <string name="touch_customize_hint">点选屏幕上的按键后可拖动调整位置</string>
+    <string name="touch_customize_scale">整体缩放</string>
+    <string name="touch_customize_margin_horizontal">左右边距</string>
+    <string name="touch_customize_margin_vertical">上下边距</string>
+    <string name="touch_customize_rotate">旋转</string>
+    <string name="touch_customize_no_selection">未选中按键</string>
+    <string name="touch_customize_turbo">连击（按住自动连发）</string>
+    <string name="touch_customize_reset_position">重置位置</string>
+    <string name="touch_customize_delete">删除按键</string>
+    <string name="touch_customize_add">新增按键</string>
+    <string name="touch_customize_node_dpad">方向键</string>
+    <string name="touch_customize_node_analog">摇杆</string>
+</resources>

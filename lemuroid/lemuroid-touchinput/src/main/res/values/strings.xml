@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="touch_customize_button_done">Done</string>
+    <string name="touch_customize_button_reset">Reset</string>
+    <string name="touch_customize_info">Drag and Pinch controls to change position and size</string>
+    <string name="touch_customize_hint">Tap a button to select it, then drag it to move it</string>
+    <string name="touch_customize_scale">Scale</string>
+    <string name="touch_customize_margin_horizontal">Horizontal margin</string>
+    <string name="touch_customize_margin_vertical">Vertical margin</string>
+    <string name="touch_customize_rotate">Rotation</string>
+    <string name="touch_customize_no_selection">No button selected</string>
+    <string name="touch_customize_turbo">Turbo (hold to rapid fire)</string>
+    <string name="touch_customize_reset_position">Reset position</string>
+    <string name="touch_customize_delete">Delete button</string>
+    <string name="touch_customize_add">Add button</string>
+    <string name="touch_customize_node_dpad">D-pad</string>
+    <string name="touch_customize_node_analog">Analog stick</string>
+</resources>
