@@ -6,7 +6,9 @@
 ## 目录
 
 - `lemuroid/` —— Lemuroid 源码（含本人的修改）
-- `patches/libretrodroid-audio-fastforward.patch` —— 对 LibretroDroid（GPL-3）快进音频路径的改动
+- `libretrodroid/` —— **LibretroDroid 完整源码**（GPL-3，检出 tag `0.14.0` 后加入音频改动），
+  含 `oboe` / `libretro-common` 依赖，可直接构建
+- `patches/libretrodroid-audio-fastforward.patch` —— 音频改动的独立补丁（便于快速审阅，内容已包含在 `libretrodroid/` 中）
 - `docs/` —— 项目技术文档、需求规格、环境检查报告
 - `tools/audio_ff_sim.py` —— 快进音频链路的宿主侧可复现模拟/量化脚本
 
@@ -32,6 +34,27 @@ export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-arm64   # AGP 8.4 需要 JDK 17
 
 需要 Android SDK（platforms 33/34/35）、build-tools 35、NDK 27.2。内核二进制不在此仓库内，
 构建前需从 [LemuroidCores](https://github.com/Swordfish90/LemuroidCores) 获取。
+
+### LibretroDroid（含音频改动）
+
+本仓库的 `libretrodroid/` 是构建 Lemuroid 所需的源码版本。改过其中的 C++ 之后必须重新发布到
+mavenLocal，否则 Lemuroid 打包仍会用旧的 AAR：
+
+```bash
+cd libretrodroid
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-arm64
+./gradlew :libretrodroid:assembleRelease :libretrodroid:publishToMavenLocal
+```
+
+Lemuroid 侧依赖坐标为 `com.swordfish:libretrodroid:unspecified`（`lemuroid/buildSrc/src/main/java/deps.kt`）。
+
+### 快进音频的行为说明
+
+快进时消费侧恒定 1x（保持音调），积压超过 450ms 时丢弃最旧、保留最新 50ms，并在丢弃接缝处做
+4ms 交叉淡化以消除爆音。实测（`tools/audio_ff_sim.py`）：2x/4x/8x 的爆音从
+1.67 / 5.33 / 13.33 次每秒降到 **0**。
+注意：高倍速下仍有约 16 次/秒的音符跳切（碎片感），这是「单音频路径 + 丢弃」的固有限制；
+要做到完全不跳，需要在 mGBA 内核里把 BGM 拆成独立的 1x 渲染通道（参考 `docs/` 中的取证记录）。
 
 ## 许可证
 
